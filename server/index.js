@@ -25,14 +25,10 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tables', require('./routes/tables'));
 app.use('/api/reservations', require('./routes/reservations'));
 
-// Serve static files from React app
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../client/build')));
-  
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build/index.html'));
-  });
-}
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', message: 'Server is running' });
+});
 
 const PORT = process.env.PORT || 5000;
 
