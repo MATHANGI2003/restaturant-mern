@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
+const path = require('path');
 const Table = require('./models/Table');
 const User = require('./models/User');
-require('dotenv').config();
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const seedData = async () => {
   try {
